@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;display=swap">
+    <link rel="stylesheet" href="scratch.css">
+</head>
+<body>
+    <h1 id="top">Alyssa's Travel Bucket List</h1>
+    <nav class="travel-navigation" aria-label="Related pages">
+        <a href="index.html">Back to résumé</a>
+        <a href="game.html">Travel Generator</a>
+    </nav>
+    <h2>Top Three Adventures to Come!</h2>
+    <ol class="travel-list">
+        <li>
+            <div class="travel-destination">
+                Greece
+                <ul>
+                    <li>Tour Acropolis &amp; Parthenon</li>
+                    <li>Try local foods</li>
+                    <li>Ride donkeys</li>
+                </ul>
+                <img src="scratch/img/greece_donkeys.jpg" alt="Donkeys in Greece">
+            </div>
+        </li>
+        <li>
+            <div class="travel-destination">
+                New Zealand
+                <ul>
+                    <li>Tour Hobbiton: <a href="https://www.youtube.com/watch?v=To9nOZPkEmo">YouTube Video</a></li>
+                    <li>Kayak through Milford Sound</li>
+                    <li>Visit Mount Cook National Park</li>
+                </ul>
+                <img src="scratch/img/milfordsound.jpeg" alt="Milford Sound, New Zealand">
+            </div>
+        </li>
+        <li>
+            <div class="travel-destination">
+                United Kingdom
+                <ul>
+                    <li>Hike the Scottish Highlands</li>
+                    <li>Shop &amp; eat in London</li>
+                    <li>See a show at West End</li>
+                </ul>
+                <img src="scratch/img/london.webp" alt="London, United Kingdom">
+            </div>
+        </li>
+    </ol>
+    <h2 class="travel-dashboard-heading">Interactive Travel Expense Graph by Country</h2>
+    <div class="tableauPlaceholder" id="viz1797475431054" style="position: relative; max-width: 1000px; margin-inline: auto;">
+        <noscript>
+            <a href="https://public.tableau.com/shared/XMXSRFDHN">
+                <img src="https://public.tableau.com/static/images/XM/XMXSRFDHN/1_rss.png" alt="Travel Dashboard" style="max-width: 100%; height: auto;">
+            </a>
+        </noscript>
+        <object class="tableauViz" style="display: none;" aria-label="Travel Dashboard">
+            <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+            <param name="embed_code_version" value="3">
+            <param name="path" value="shared/XMXSRFDHN">
+            <param name="toolbar" value="yes">
+            <param name="static_image" value="https://public.tableau.com/static/images/XM/XMXSRFDHN/1.png">
+            <param name="animate_transition" value="yes">
+            <param name="display_static_image" value="yes">
+            <param name="display_spinner" value="yes">
+            <param name="display_overlay" value="yes">
+            <param name="display_count" value="yes">
+            <param name="language" value="en-US">
+        </object>
+    </div>
+    <script>
+        const dashboard = document.getElementById("viz1797475431054");
+        const visualization = dashboard.querySelector(".tableauViz");
+        visualization.style.width = "100%";
+        visualization.style.height = dashboard.clientWidth > 500 ? "927px" : "4177px";
+
+        const tableauScript = document.createElement("script");
+        tableauScript.src = "https://public.tableau.com/javascripts/api/viz_v1.js";
+        dashboard.insertBefore(tableauScript, visualization);
+    </script>
+    <p class="back-to-top"><a href="#top">Back to top</a></p>
+</body>
+</html>

@@ -1,0 +1,87 @@
+body {
+    background-color: #fffcf4;
+    margin: 0 8px 8px;
+}
+
+a {
+    color: #14532d;
+    font-family: system-ui, sans-serif;
+}
+
+h1,
+h2 {
+    color: #4a2c20;
+    text-align: center;
+}
+
+h1,
+.travel-list > li {
+    font-family: "Dancing Script", "Brush Script MT", cursive;
+    font-weight: 700;
+}
+
+.travel-list > li {
+    font-size: 1.1rem;
+}
+
+h1 {
+    background-color: #fff;
+    margin: 0 -8px;
+    padding: 2rem 8px;
+    border-bottom: 1px solid #000;
+}
+
+h2 {
+    font-weight: 400;
+    padding-bottom: 20px;
+}
+
+.travel-dashboard-heading {
+    padding-bottom: 0;
+}
+
+.travel-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    max-width: 800px;
+    margin-inline: auto;
+    margin-bottom: 30px;
+}
+
+.tableauPlaceholder {
+    margin-bottom: 30px;
+}
+
+.travel-navigation {
+    display: grid;
+    justify-items: end;
+    gap: 10px;
+    margin-block: 1rem;
+    margin-right: 22px;
+}
+
+.back-to-top {
+    text-align: center;
+}
+
+.travel-destination {
+    display: flex;
+    flex-direction: column;
+}
+
+.travel-destination ul {
+    font-family: serif;
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+.travel-destination img {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 854;
+    object-fit: cover;
+    border: 3px solid #4a2c20;
+}

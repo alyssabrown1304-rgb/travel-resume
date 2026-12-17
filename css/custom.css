@@ -1,0 +1,51 @@
+:root {
+    --resume-dark-green: #14532d;
+    --resume-dark-beige: #766348;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--resume-dark-beige);
+}
+
+#sideNav {
+    background-color: var(--resume-dark-green);
+}
+
+section.resume-section {
+    min-height: 0;
+    padding-block: 1rem;
+}
+
+.resume-section h1,
+.resume-section h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    text-transform: none;
+}
+
+#about {
+    margin-block: 10rem;
+}
+
+#about h1,
+#experience h2 {
+    margin-bottom: 2rem;
+}
+
+#skills h2 {
+    line-height: 1;
+}
+
+a[href^="mailto:"] {
+    color: #ff6f52;
+}
+
+.social-icons .social-icon {
+    background-color: #ff6f52;
+}

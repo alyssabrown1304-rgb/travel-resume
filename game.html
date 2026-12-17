@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Generator | Alyssa’s Travel Bucket List</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #fffcf4;
+            color: #4a2c20;
+            font: 1rem/1.5 system-ui, sans-serif;
+        }
+        main {
+            width: min(100% - 2rem, 46rem);
+            margin: 2rem auto 4rem;
+        }
+        a { color: #14532d; }
+        header { margin-block: 1.5rem; }
+        h1, h2 {
+            font-family: Georgia, serif;
+            line-height: 1.15;
+        }
+        h1 {
+            font-size: clamp(2.25rem, 7vw, 3.75rem);
+            margin: 0 0 0.5rem;
+        }
+        header p { margin: 0; }
+        .hero {
+            display: block;
+            width: 100%;
+            aspect-ratio: 3 / 1;
+            object-fit: cover;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        form, .result {
+            padding: clamp(1rem, 4vw, 1.75rem);
+            border: 1px solid #ded1bb;
+            border-radius: 0.75rem;
+            background: #fff;
+        }
+        .preferences {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+            gap: 1rem;
+        }
+        label {
+            display: grid;
+            gap: 0.35rem;
+            font-weight: 600;
+        }
+        select, button {
+            min-height: 2.75rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.4rem;
+            font: inherit;
+        }
+        select {
+            width: 100%;
+            background: #fff;
+            color: inherit;
+            border: 1px solid #9b8875;
+        }
+        button {
+            margin-top: 1rem;
+            background: #14532d;
+            color: #fff;
+            border: 1px solid transparent;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background: #0c3b20; }
+        .result { margin-top: 1rem; }
+        .result h2 { margin: 0 0 0.5rem; }
+        .result p { margin: 0; }
+    </style>
+</head>
+<body>
+    <main>
+        <a href="fromscratch.html">Back to the travel bucket list</a>
+        <header>
+            <h1>Find your next destination</h1>
+            <p>Choose the scenery you want to see and the food you want to try.</p>
+        </header>
+        <img class="hero" src="scratch/img/milfordsound.jpeg" alt="Mountains rising above the water at Milford Sound">
+
+        <form id="travel-form">
+            <div class="preferences">
+                <label for="scenery">Scenery
+                    <select id="scenery" name="scenery" required>
+                        <option value="" selected disabled>Choose scenery</option>
+                        <option value="coast">Beaches and coastline</option>
+                        <option value="mountains">Mountains and hiking</option>
+                        <option value="city">Cities and architecture</option>
+                    </select>
+                </label>
+                <label for="food">Food
+                    <select id="food" name="food" required>
+                        <option value="" selected disabled>Choose food</option>
+                        <option value="seafood">Seafood</option>
+                        <option value="street">Street food</option>
+                        <option value="pastries">Pastries and sweets</option>
+                        <option value="comfort">Comfort food</option>
+                    </select>
+                </label>
+            </div>
+            <button type="submit">Find my destination</button>
+        </form>
+        <div id="travel-result" aria-live="polite"></div>
+        <noscript>This travel finder requires JavaScript.</noscript>
+    </main>
+    <script>
+        const destinations = {
+            coast: {
+                seafood: ["Naxos, Greece", "Spend the day on sandy Aegean beaches, then try grilled octopus at a waterfront taverna."],
+                street: ["Da Nang, Vietnam", "Walk along My Khe Beach and stop for bánh mì or a bowl of mì Quảng."],
+                pastries: ["Cascais, Portugal", "Follow the coastal paths and try a pastel de nata at a local bakery."],
+                comfort: ["Brighton, England", "Stroll along the pebble beach and warm up with pub classics like bangers and mash or a Sunday roast."]
+            },
+            mountains: {
+                seafood: ["Bergen, Norway", "Hike above the city on Mount Fløyen and try fish soup near the harbor."],
+                street: ["Pokhara, Nepal", "Take in views of the Annapurna range and try momos near Phewa Lake."],
+                pastries: ["Innsbruck, Austria", "Head into the Alps for mountain views and stop for apple strudel in town."],
+                comfort: ["Zermatt, Switzerland", "Take in views of the Matterhorn, then settle in for a pot of cheese fondue with crusty bread."]
+            },
+            city: {
+                seafood: ["Lisbon, Portugal", "Explore tiled buildings and narrow streets in Alfama, then order grilled sardines or salt cod."],
+                street: ["Istanbul, Türkiye", "Explore the city’s mosques and markets, and pick up simit or a fish sandwich along the way."],
+                pastries: ["Paris, France", "Explore the city’s boulevards and architecture between stops for croissants and éclairs."],
+                comfort: ["Bologna, Italy", "Walk beneath the city’s historic porticoes, then sit down to a plate of tagliatelle al ragù or baked lasagna."]
+            }
+        };
+
+        const form = document.getElementById("travel-form");
+        const result = document.getElementById("travel-result");
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const preferences = new FormData(form);
+            const [destination, description] = destinations[preferences.get("scenery")][preferences.get("food")];
+
+            const card = document.createElement("div");
+            card.className = "result";
+            const heading = document.createElement("h2");
+            heading.textContent = destination;
+            const details = document.createElement("p");
+            details.textContent = description;
+            card.append(heading, details);
+            result.replaceChildren(card);
+        });
+    </script>
+</body>
+</html>
